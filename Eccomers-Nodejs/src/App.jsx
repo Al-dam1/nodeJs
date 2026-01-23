@@ -2,24 +2,57 @@ import { useState } from "react";
 import reactLogo from "./assets/react.svg";
 import viteLogo from "/vite.svg";
 import "./App.css";
-import Header from "../public/componets/Header";
-import Footer from "../public/componets/Footer";
-import Presentacion from "../public/componets/Presentacion";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import MovieSlider from "../public/componets/Slider";
+import Home from "../layaut/Home";
+import Product from "../public/componets/Product";
 
 function App() {
-  const [count, setCount] = useState(0);
-  const productos = ["zapatillas", "remeras", "bolsos", "botines"];
+  // const [count, setCount] = useState(0);
+  // const productos = ["zapatillas", "remeras", "bolsos", "botines"];
+  const [cart, setCart] = useState([]);
+
+  const handleAddToCart = (product) => {
+    const productExist = cart.find(item => item.id === product.id);
+
+    if (productExist) {
+      // si existe sumar cantidad
+      setCart(
+        cart.map(item =>
+          item.id === product.id
+            ? { ...item, cantidad: item.cantidad + 1 }
+            : item
+        )
+      );
+    } else {
+      // si no existe agregarlo con cantidad 1
+      setCart([...cart, { ...product, cantidad: 1 }]);
+    }
+  };
+
+  // borrar product
+  const borrarProduct = (product) => {
+    setCart(
+      cart
+        .map(item => {
+          if (item.id === product.id) {
+            if (item.cantidad > 1) {
+              return { ...item, cantidad: item.cantidad - 1 };
+            } else {
+              return null; // eliminar del carrito
+            }
+          }
+          return item;
+        })
+        .filter(item => item !== null)
+    );
+  };
 
   return (
     <>
-      <Header />
-      <MovieSlider/>
-      <p>hacer una pagina de ventas de cine .catalgo .filtros por genero .seleccion de butacas .carrito y pago online .confirmacion por correo o QR</p>
-      <Presentacion/>
-      <Footer />
+      <Home
+        cartItems={cart}
+        handleAddToCart={handleAddToCart}
+        borrarProduct={borrarProduct}
+      />
     </>
   );
 }
