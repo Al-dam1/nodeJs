@@ -1,0 +1,32 @@
+import React from 'react';
+
+const Cart = ({ cartItems, borrarProducto }) => {
+  return (
+    <div>
+      <h2>Carrito de compras</h2>
+
+      {cartItems.length === 0 ? (
+        <p>El carrito está vacío</p>
+      ) : (
+        <ul>
+          {cartItems.map((item, index) => (
+            <li key={index}>
+              {item.name} - ${item.price} — Cantidad: {item.cantidad}
+
+              <button 
+                onClick={() => borrarProducto(item)} 
+                style={{ marginLeft: "10px" }}
+              >
+                Quitar
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+};
+
+export default Cart;
+
+
